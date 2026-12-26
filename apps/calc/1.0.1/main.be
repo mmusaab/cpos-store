@@ -61,17 +61,36 @@ def press(i)
   elif k[0] == "<" expr = cut(expr) preview()
   else equals() end
 end
+def place(b, x, y, w) ui.move(b, x, y) ui.size(b, w, 34) end
+# Landscape: the keypad fills the right side at full height (square keys, narrower in Sci), the buttons and the
+# display are on the left. Portrait: buttons, display and keypad one under another.
 def layout()
-  var top = 36, u = st["units"]
+  var u = st["units"]
   ui.show(catb, u) ui.show(fromb, u) ui.show(tob, u) ui.show(modeb, !u)
-  ui.move(exl, 0, top) ui.size(exl, W, 22)
-  ui.move(res, 0, top + 20) ui.size(res, W, 40)
   if pad != nil ui.delete(pad) end
   keys = st["sci"] && !st["units"] ? SCI : SIMPLE
   cols = keys.size() / 5
-  var y0 = top + 62, cw = W / cols, ch = (H - y0) / 5
+  var cw, ch, px, py
+  if W > H
+    ch = H / 5 cw = W * 3 / 5 / cols
+    if cw > ch cw = ch end
+    px = W - cols * cw py = H - 5 * ch
+    var lw = px - 8, bw = (lw - 6) / 2
+    place(unitb, 0, 0, bw) place(modeb, bw + 6, 0, bw) place(catb, bw + 6, 0, bw)
+    place(fromb, 0, 40, bw) place(tob, bw + 6, 40, bw)
+    ui.move(exl, 0, H - 96) ui.size(exl, lw, 22)
+    ui.move(res, 0, H - 70) ui.size(res, lw, 60)
+  else
+    var top = 36, bw = (W - 18) / 4
+    place(unitb, 0, 0, bw) place(modeb, bw + 6, 0, bw) place(catb, bw + 6, 0, bw)
+    place(fromb, 2 * bw + 12, 0, bw) place(tob, 3 * bw + 18, 0, bw)
+    ui.move(exl, 0, top) ui.size(exl, W, 22)
+    ui.move(res, 0, top + 20) ui.size(res, W, 40)
+    py = top + 62 cw = W / cols ch = (H - py) / 5
+    px = (W - cols * cw) / 2
+  end
   pad = ui.grid(cols, 5, cw, ch)
-  ui.move(pad, (W - cols * cw) / 2, y0)
+  ui.move(pad, px, py)
   for i: 0..keys.size() - 1
     var k = keys[i][0], ops = "+-*/^%=C<"
     var c = k == "=" ? th.accent : (size(k) == 1 && string.find(ops, k) >= 0 ? th.border : th.surface)
@@ -88,11 +107,8 @@ def layout()
   ui.text(catb, n[0]) ui.text(fromb, n[1]) ui.text(tob, "> " + n[2])
   preview()
 end
-var bw = (W - 18) / 4
 unitb = ui.button("Units", def () st["units"] = !st["units"] expr = "" layout() save_later() end)
-ui.move(unitb, 0, 0) ui.size(unitb, bw, 32)
 modeb = ui.button("Sci", def () st["sci"] = !st["sci"] layout() save_later() end)
-ui.move(modeb, bw + 6, 0) ui.size(modeb, bw, 32)
 def cycle(which)
   var u = st["u"], c = U[u[0]]
   if which == 0
@@ -100,9 +116,9 @@ def cycle(which)
   else u[which] = (u[which] + 1) % c[1].size() end
   layout() save_later()
 end
-catb = ui.button("", def () cycle(0) end) ui.move(catb, bw + 6, 0) ui.size(catb, bw, 32)
-fromb = ui.button("", def () cycle(1) end) ui.move(fromb, 2 * bw + 12, 0) ui.size(fromb, bw, 32)
-tob = ui.button("", def () cycle(2) end) ui.move(tob, 3 * bw + 18, 0) ui.size(tob, bw, 32)
+catb = ui.button("", def () cycle(0) end)
+fromb = ui.button("", def () cycle(1) end)
+tob = ui.button("", def () cycle(2) end)
 ui.on_key(def (k)
   if k == "enter" || k == "=" equals() return true end
   if k == "bksp" if size(expr) > 0 expr = cut(expr) preview() return true end return false end
