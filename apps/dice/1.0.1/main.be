@@ -21,14 +21,14 @@ ui.move(total, 0, 0)
 def draw()
   for s: shapes ui.delete(s) end
   shapes = []
-  var size = 80
+  var side = 80
   var gap = 16
-  var x0 = (W - (n * size + (n - 1) * gap)) / 2
-  var y0 = (H - size) / 2 - 8
+  var x0 = (W - (n * side + (n - 1) * gap)) / 2
+  var y0 = (H - side) / 2 - 8
   var sum = 0
   for i: 0 .. n - 1
-    var x = x0 + i * (size + gap)
-    var d = ui.box(x, y0, size, size, th.text)
+    var x = x0 + i * (side + gap)
+    var d = ui.box(x, y0, side, side, th.text)
     ui.radius(d, 14)
     shapes.push(d)
     for p: PIPS[vals[i]]
