@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CardputerOS apps</title>
+<style>
+:root{color-scheme:light dark;--bg:#f5f5f7;--card:#fff;--text:#1c1c1e;--muted:#6e6e73;--line:#d2d2d7}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--text:#f5f5f7;--muted:#98989d;--line:#38383a}}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
+main{max-width:760px;margin:0 auto;padding:32px 20px 48px}
+h1{font-size:28px;margin:0 0 4px} p.lead{color:var(--muted);margin:0 0 28px}
+ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+li{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.icon{flex:none;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-weight:700;font-size:20px;color:#fff}
+.name{font-weight:600} .meta{color:var(--muted);font-size:14px} .desc{margin-top:4px}
+footer{margin-top:32px;color:var(--muted);font-size:14px}
+</style></head><body><main>
+<h1>CardputerOS apps</h1>
+<p class="lead">Install these from the <b>Store</b> app on the display. The Cardputer downloads them to its SD card and
+checks each one against this catalogue's signature.</p>
+<ul>
+<li><div class="icon" style="background:#ff9f0a">D</div><div><div class="name">Dice</div><div class="meta">1.0.0 · 2.0 KB</div><div class="desc">Roll one to four dice. Tap Roll or press Enter; - and + (or the arrows) change how many.</div></div></li>
+<li><div class="icon" style="background:#ff375f">!</div><div><div class="name">Reaction</div><div class="meta">1.0.0 · 1.6 KB · keeps its own data</div><div class="desc">How fast are you? Wait for green, then tap or press Enter. Your best time is kept.</div></div></li>
+<li><div class="icon" style="background:#30d158">#</div><div><div class="name">Tally</div><div class="meta">1.0.0 · 1.1 KB · keeps its own data</div><div class="desc">A counter that remembers. Enter or +1 adds one, -1 takes one away. The count is kept on the Cardputer&#x27;s card.</div></div></li>
+</ul>
+<footer>3 apps · catalogue 1798263238 · <a href="index.json">index.json</a></footer>
+</main></body></html>
